@@ -4,7 +4,7 @@ import requests
 class ExecuteToolCallLimiter:
     def __init__(self, limit : int):
         self.count = 0 
-        self.limit = 0
+        self.limit = limit 
 
     def increment(self):
         if self.count < self.limit:
@@ -22,10 +22,16 @@ def executeCommand(commandStr : str):
             "message": "tool call limit has reached"
         }
     print("Calling executeCommand tool")
+    commandStr = commandStr.replace("bash", "").replace("````", "").strip()
     if not(commandStr.startswith("higgsfield")):
-        return 
+        print("Command is not starting with higgsfield", commandStr)
+        return {
+            "status": "error", 
+            "message": "command is not a higgsfield command"
+        }
     try:
-        command = subprocess.run(commandStr.split(" "), capture_output=True, text=True)
+        command = subprocess.run(commandStr, capture_output=True, text=True, shell=True)
+        print("Command output", command.stdout, command.stderr)
         return command.stdout
     except Exception as e:
         print("Error", e)
@@ -33,17 +39,18 @@ def executeCommand(commandStr : str):
             "status": "error"
         }
 
-def downloadImage(fileUrl : str, fileName : str):
+def downloadFile(fileUrl : str, fileName : str):
     print(f"Calling downloadImage tool for {fileUrl}")
     try:
-        response = requests.get(fileUrl)
-        data = response.content 
-        with open(fileName, "wb") as f:
-            f.write(data)
-        return {
-            "status": "success",
-            "message": f"saved {fileUrl} to {fileName}"
-        }
+        with requests.get(fileUrl, stream=True) as response:
+            with open(fileName, "wb") as f:
+                for token in response.iter_content(chunk_size = 1024 * 1024):
+                    if token:
+                        f.write(token)
+            return {
+                "status": "success",
+                "message": f"saved {fileUrl} to {fileName}"
+            }
     except Exception as e:
         print("Error", e)
         return {

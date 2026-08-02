@@ -1,5 +1,8 @@
 import subprocess 
 import requests 
+from services.image_service import ImageService
+
+imageService = ImageService()
 
 class ExecuteToolCallLimiter:
     def __init__(self, limit : int):
@@ -56,3 +59,7 @@ def downloadFile(fileUrl : str, fileName : str):
         return {
             "status": "error"
         }
+
+def getImages(query : str):
+    print(f"Calling getImages tool {query}")
+    return imageService.getImages(query=query)

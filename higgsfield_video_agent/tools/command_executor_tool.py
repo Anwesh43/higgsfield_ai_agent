@@ -1,7 +1,26 @@
 import subprocess 
 import requests 
 
+class ExecuteToolCallLimiter:
+    def __init__(self, limit : int):
+        self.count = 0 
+        self.limit 
+
+    def increment(self):
+        if self.count < self.limit:
+            self.count = self.count + 1
+
+    def isToolCallLimited(self):
+        return self.count == self.limit 
+
+toolCallLimiter = ExecuteToolCallLimiter(4)
+
 def executeCommand(commandStr : str):
+    if toolCallLimiter.isToolCallLimited():
+        return {
+            "status": "error",
+            "message": "tool call limit has reached"
+        }
     print("Calling executeCommand tool")
     if not(commandStr.startswith("higgsfield")):
         return 
@@ -15,8 +34,8 @@ def executeCommand(commandStr : str):
         }
 
 def downloadImage(fileUrl : str, fileName : str):
+    print(f"Calling downloadImage tool for {fileUrl}")
     try:
-        print(f"Calling downloadImage tool for {fileUrl}")
         response = requests.get(fileUrl)
         data = response.content 
         with open(fileName, "wb") as f:

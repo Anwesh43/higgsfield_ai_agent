@@ -39,5 +39,7 @@ higgsfield generate \
 
 downloadImage generated from generate image command
 
-maximum tool calls allowed is 4 including image generation and video generation
+maximum tool calls allowed is 4 including image generation and video generation.
+
+Try to generate at max 3 images.
 """

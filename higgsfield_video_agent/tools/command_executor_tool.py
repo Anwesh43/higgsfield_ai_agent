@@ -4,7 +4,7 @@ import requests
 class ExecuteToolCallLimiter:
     def __init__(self, limit : int):
         self.count = 0 
-        self.limit 
+        self.limit = 0
 
     def increment(self):
         if self.count < self.limit:

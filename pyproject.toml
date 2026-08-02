@@ -7,6 +7,7 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.14"
+pydantic-ai = "^2.22.0"
 
 
 [build-system]

@@ -33,6 +33,7 @@ def executeCommand(commandStr : str):
             "message": "command is not a higgsfield command"
         }
     try:
+        print("command string", commandStr)
         command = subprocess.run(commandStr, capture_output=True, text=True, shell=True)
         print("Command output", command.stdout, command.stderr)
         return command.stdout

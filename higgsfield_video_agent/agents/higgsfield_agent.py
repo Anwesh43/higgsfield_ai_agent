@@ -1,6 +1,6 @@
 from pydantic_ai import Agent 
 from dotenv import load_dotenv
-from tools.command_executor_tool import executeCommand, downloadFile
+from tools.command_executor_tool import executeCommand, downloadFile, getImages
 from prompts.higgsfield_prompt import SYSTEM_PROMPT
 
 load_dotenv()
@@ -8,7 +8,7 @@ load_dotenv()
 agent = Agent(
     model = "openai-chat:gpt-5.2",
     system_prompt = SYSTEM_PROMPT,
-    tools = [executeCommand, downloadFile]
+    tools = [executeCommand, downloadFile, getImages]
 )
 
 async def generateImagesAndAudios(prompt : str):

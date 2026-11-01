@@ -1,4 +1,6 @@
 from services.hf_service import HFService 
+from moviepy import VideoFileClip, concatenate_videoclips
+from typing import List 
 
 hfService = HFService()
 
@@ -18,10 +20,24 @@ def downloadFile(url : str, fileName : str):
     print(f"Calling downloadFile tool for {url} and {fileName}")
     return hfService.downloadImage(url=url, fileName=fileName)
 
+def combineVideoClips(videoFileNames : List[str], combinedVideoFileName : str):
+    print(f"Calling combineVideoClips tool for {', '.join(videoFileNames)}")
+    videoClips = [VideoFileClip(videoFileName) for videoFileName in videoFileNames]
+    movieClip = concatenate_videoclips(videoClips, method = "compose")
+    movieClip.write_videofile(combinedVideoFileName, fps=24, audio=True, codec = "libx264", audio_codec = "aac")
+    for clip in videoClips:
+        clip.close()
+    movieClip.close()
+    return {
+        "status": "success",
+        "message": f"created combined video clip at {combinedVideoFileName}"
+    }
+
 def getTools():
     return list(set([
         downloadFile, 
         generateImage, 
         generateVideo, 
-        getRequestStatusOfGeneration
+        getRequestStatusOfGeneration,
+        combineVideoClips
     ]))

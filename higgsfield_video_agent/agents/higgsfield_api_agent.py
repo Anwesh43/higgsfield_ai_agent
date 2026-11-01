@@ -7,7 +7,7 @@ load_dotenv()
 
 agent = Agent(
     model = 'openai:gpt-5.5',
-    tools = getTools()
+    tools = getTools(),
     system_prompt = HF_SYSTEM_PROMPT
 )
 
@@ -15,4 +15,3 @@ async def createVideoWithHFApis(prompt : str):
     async with agent.run_stream(prompt) as result:
         async for token in result.stream_text(delta=True):
             print(token, end = '')
-            

@@ -9,6 +9,7 @@ readme = "README.md"
 python = "^3.14"
 pydantic-ai = "^2.22.0"
 higgsfield-client = "^0.2.0"
+moviepy = "^2.2.1"
 
 
 [build-system]

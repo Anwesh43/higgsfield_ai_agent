@@ -4,13 +4,13 @@ import os
 from typing import Dict 
 import json 
 import datetime 
-
+import time 
 load_dotenv()
 
 class HFService:
 
     def __init__(self):
-        self.client = BaseHTTPClient(os.environ[""])
+        self.client = BaseHTTPClient(os.environ["HF_BASE_URL"])
         self.headers = {
             "Authorization": f"Key {os.environ["HF_API_KEY"]}"
         }
@@ -50,13 +50,14 @@ class HFService:
                 "end_image_url": endImage,
                 "duration": duration
             }
-            response = self.client.postCall("bytedance/seedance-2.5/image-to-video", body = body, headers = self.headers)
+            response = self.client.postCall("wan/v2.7/image-to-video", body = body, headers = self.headers)
             self._logFile(response=response)
             return response
         except Exception as e:
             return self._handleError(e)
 
     def getRequest(self, requestId : str):
+        time.sleep(18)
         try:
             response = self.client.getCall(f"requests/{requestId}/status", headers = self.headers)
             self._logFile(response=response)

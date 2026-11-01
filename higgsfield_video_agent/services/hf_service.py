@@ -1,6 +1,9 @@
 from services.base_http_client import BaseHTTPClient 
 from dotenv import load_dotenv 
 import os 
+from typing import Dict 
+import json 
+import datetime 
 
 load_dotenv()
 
@@ -19,6 +22,12 @@ class HFService:
             "message": str(e)
         }
 
+    def _logFile(self, response : Dict):
+        fileName = f"response_{datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}.log.txt"
+        with open(fileName, "w") as f:
+            f.write(json.dumps(response))
+        print(f"logged response to {fileName}")
+
     def generateImage(self, prompt : str, resolution : str, aspectRatio : str):
         try:
             body = {
@@ -27,6 +36,7 @@ class HFService:
                 "aspect_ratio": aspectRatio
             }
             response = self.client.postCall("alibaba/qwen-image-3/text-to-image", body=body, headers=self.headers)
+            self._logFile(response=response)
             return response 
         except Exception as e:
             return self._handleError(e)
@@ -41,6 +51,7 @@ class HFService:
                 "duration": duration
             }
             response = self.client.postCall("bytedance/seedance-2.5/image-to-video", body = body, headers = self.headers)
+            self._logFile(response=response)
             return response
         except Exception as e:
             return self._handleError(e)
@@ -48,13 +59,16 @@ class HFService:
     def getRequest(self, requestId : str):
         try:
             response = self.client.getCall(f"requests/{requestId}/status", headers = self.headers)
+            self._logFile(response=response)
             return response
         except Exception as e:
             return self._handleError(e)
 
     def downloadImage(self, url : str, fileName : str):
         try:
-            return BaseHTTPClient.downloadFile(url, fileName=fileName)
+            response =  BaseHTTPClient.downloadFile(url, fileName=fileName)
+            self._logFile(response=response)
+            return response
         except Exception as e:
             return self._handleError(e)
 

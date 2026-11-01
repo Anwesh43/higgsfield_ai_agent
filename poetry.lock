@@ -723,6 +723,20 @@ files = [
 ]
 
 [[package]]
+name = "higgsfield-client"
+version = "0.2.0"
+description = "Higgsfield API Python SDK"
+optional = false
+python-versions = ">=3.8"
+files = [
+    {file = "higgsfield_client-0.2.0-py3-none-any.whl", hash = "sha256:66a6310c2d9b210f021848eb9e03ed1a8c2991e2e8a1a328c470ce39a033f633"},
+    {file = "higgsfield_client-0.2.0.tar.gz", hash = "sha256:c0f98a3550529b1883f4eb1127f49287bd57873e4cb597c49d9ef9da5b6cebd4"},
+]
+
+[package.dependencies]
+httpx = ">=0.21.0,<0.29.0"
+
+[[package]]
 name = "httpcore"
 version = "1.0.9"
 description = "A minimal low-level HTTP client."
@@ -2848,4 +2862,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.14"
-content-hash = "f6bcf786bab9338ef9ae8b89d443310c1dc3d79ddb63eca8420f31405430a5f2"
+content-hash = "35f7ffa85cef3af996d3a702f1590984bd2101251dbdfb4ed07b137d5951be2c"

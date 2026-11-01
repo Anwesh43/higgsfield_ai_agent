@@ -15,4 +15,17 @@ class BaseHTTPClient:
         response = requests.post(f"{self.baseURL}/{endpoint}", json = body, headers = headers)
         response.raise_for_status()
         return response.json()
-    
+
+
+    @staticmethod 
+    def downloadFile(url : str, fileName : str):
+        response = requests.get(url, stream=True)
+        response.raise_for_status()
+        with open(fileName, "wb") as f:
+            for chunk in response.iter_content(1024):
+                f.write(chunk)
+        return {
+            "status": "success",
+            "message": f"File created from url {fileName}"
+        }
+

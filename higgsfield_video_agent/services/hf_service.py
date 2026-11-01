@@ -51,3 +51,10 @@ class HFService:
             return response
         except Exception as e:
             return self._handleError(e)
+
+    def downloadImage(self, url : str, fileName : str):
+        try:
+            return BaseHTTPClient.downloadFile(url, fileName=fileName)
+        except Exception as e:
+            return self._handleError(e)
+
